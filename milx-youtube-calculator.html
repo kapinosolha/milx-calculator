@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Money Calculator — Real CPM Data from 5,000+ Channels | MilX</title>
+<meta name="description" content="Calculate your YouTube revenue using real CPM data from 5,000+ monetized long-form channels. Filter by 25 countries and 10 niches. More accurate than VidIQ or Social Blade.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #08080e;
+    --surface:   #111118;
+    --surface2:  #18181f;
+    --surface3:  #1e1e27;
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(255,255,255,0.12);
+    --green:     #00c896;
+    --green-dim: rgba(0,200,150,0.10);
+    --green-mid: rgba(0,200,150,0.20);
+    --text:      #f0f0f6;
+    --muted:     #787892;
+    --muted2:    #484860;
+    --accent:    #3b82f6;
+    --gold:      #f5b800;
+    --r:         10px;
+    --r-lg:      16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,8,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.03em;
+    color: var(--green); text-decoration: none;
+  }
+  .nav-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--green-dim); color: var(--green);
+    border: 1px solid var(--green-mid);
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  .nav-cta {
+    background: var(--green); color: #000;
+    font-size: 13px; font-weight: 700;
+    padding: 8px 18px; border-radius: 8px;
+    text-decoration: none; transition: opacity .15s;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-line {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .trust-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green); flex-shrink: 0;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  h1 em { color: var(--green); font-style: normal; }
+  .hero-sub {
+    font-size: 16px; color: var(--muted);
+    max-width: 580px; line-height: 1.65;
+  }
+
+  /* ── CALCULATOR ── */
+  .calc-section { padding: 36px 0; }
+  .calc-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--r-lg);
+    padding: 32px;
+  }
+  .warn-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,184,0,0.08);
+    border: 1px solid rgba(245,184,0,0.18);
+    color: var(--gold); font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 24px; letter-spacing: 0.03em;
+  }
+  .inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .input-full { grid-column: 1 / -1; }
+  .field label {
+    display: block;
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .field select, .field input[type="number"] {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--r);
+    color: var(--text);
+    font-family: inherit; font-size: 14px;
+    padding: 11px 14px; outline: none;
+    transition: border-color .15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23787892' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  .field select:focus, .field input:focus { border-color: var(--green); }
+  .field select option { background: #18181f; }
+
+  .views-row {
+    display: flex; align-items: center; gap: 14px;
+  }
+  input[type="range"] {
+    flex: 1; height: 4px; cursor: pointer;
+    accent-color: var(--green);
+    background: var(--surface3);
+    border: none; outline: none;
+    border-radius: 2px;
+  }
+  .views-display {
+    font-size: 15px; font-weight: 600;
+    color: var(--text); min-width: 110px;
+    text-align: right;
+  }
+
+  .results-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px; margin-bottom: 16px;
+  }
+  .res-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r); padding: 16px 18px;
+    transition: border-color .2s;
+  }
+  .res-card.primary {
+    border-color: var(--green);
+    background: var(--green-dim);
+  }
+  .res-label {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted);
+    margin-bottom: 6px; font-weight: 500;
+  }
+  .res-main {
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.025em; line-height: 1.1;
+    color: var(--text);
+  }
+  .res-card.primary .res-main { color: var(--green); }
+  .res-sub { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+
+  .formula-bar {
+    background: var(--surface2);
+    border-left: 3px solid var(--green);
+    border-radius: 0 var(--r) var(--r) 0;
+    padding: 10px 16px;
+    font-size: 12px; color: var(--muted);
+    font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+  }
+  .formula-bar .g { color: var(--green); font-weight: 600; }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: linear-gradient(135deg, #0b1f12 0%, #0a1628 100%);
+    border: 1px solid rgba(0,200,150,0.25);
+    border-radius: var(--r-lg);
+    padding: 28px 32px;
+    display: flex; justify-content: space-between;
+    align-items: center; gap: 24px;
+    margin: 0 0 40px;
+  }
+  .cta-block h3 {
+    font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--text);
+  }
+  .cta-block p { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 500px; }
+  .cta-btn {
+    flex-shrink: 0;
+    background: var(--green); color: #000;
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    padding: 12px 24px; border-radius: 8px;
+    border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    white-space: nowrap; transition: opacity .15s;
+  }
+  .cta-btn:hover { opacity: .85; }
+
+  /* ── SECTION ── */
+  .section { padding: 0 0 48px; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--green); margin-bottom: 10px; margin-top: 48px;
+  }
+  .section h2 {
+    font-size: 24px; font-weight: 600;
+    letter-spacing: -0.015em; margin-bottom: 10px;
+  }
+  .section > p {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.65; margin-bottom: 20px;
+    max-width: 680px;
+  }
+  .data-note {
+    font-size: 11px; color: var(--muted2);
+    margin-top: 10px; font-style: italic;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left;
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--muted);
+    font-weight: 500; padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background .12s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+  tbody td { padding: 10px 12px; color: var(--text); vertical-align: middle; }
+  td.muted-td { color: var(--muted); font-size: 12px; }
+  td.green-td { color: var(--green); font-weight: 500; }
+  td.bold-td { font-weight: 600; }
+  td.link-td { color: var(--accent); font-size: 12px; }
+
+  .pill {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 2px 9px; border-radius: 20px; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .p-platinum { background: rgba(180,170,255,0.12); color: #c0b8ff; }
+  .p-gold     { background: rgba(245,184,0,0.12);   color: #f5b800; }
+  .p-silver   { background: rgba(180,180,200,0.12); color: #b0b0c8; }
+  .p-bronze   { background: rgba(200,130,80,0.12);  color: #c88050; }
+  .p-entry    { background: rgba(220,80,80,0.10);   color: #e07070; }
+
+  /* ── NICHE BARS ── */
+  .niche-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .niche-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 10px 13px;
+  }
+  .niche-name { font-size: 12px; min-width: 118px; color: var(--text); }
+  .bar-wrap {
+    flex: 1; height: 5px;
+    background: var(--surface3); border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--green); }
+  .niche-val { font-size: 12px; font-weight: 600; color: var(--green); min-width: 52px; text-align: right; }
+  .niche-trend { font-size: 12px; min-width: 22px; text-align: right; }
+  .trend-up2  { color: var(--green); }
+  .trend-up1  { color: #60a5fa; }
+  .trend-flat { color: var(--muted); }
+  .trend-down { color: #e07070; }
+
+  /* ── CPM vs RPM ── */
+  .crm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .crm-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 16px;
+  }
+  .crm-card h4 {
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--muted);
+    font-weight: 500; margin-bottom: 8px;
+  }
+  .crm-card p { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .crm-card strong { color: var(--green); }
+
+  /* ── FAQ ── */
+  .faq-list { margin-top: 4px; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    cursor: pointer;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    font-size: 15px; font-weight: 600; color: var(--text);
+    line-height: 1.4; display: flex;
+    justify-content: space-between; align-items: flex-start; gap: 16px;
+  }
+  .faq-icon {
+    flex-shrink: 0; width: 20px; height: 20px;
+    border: 1px solid var(--border2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--muted); margin-top: 2px;
+    transition: transform .2s, background .2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--green-dim); color: var(--green); }
+  .faq-a {
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding-top .2s;
+  }
+  .faq-item.open .faq-a { max-height: 600px; padding-top: 12px; }
+  .faq-a strong { color: var(--text); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+  }
+  footer p { font-size: 12px; color: var(--muted2); line-height: 1.5; }
+  footer a { color: var(--green); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 0 16px; }
+    .nav-badge { display: none; }
+    .container { padding: 0 16px; }
+    .hero { padding: 40px 0 28px; }
+    h1 { font-size: 30px; }
+    .calc-card { padding: 20px; }
+    .inputs-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .cta-block { flex-direction: column; align-items: flex-start; padding: 20px; }
+    .niche-grid { grid-template-columns: 1fr; }
+    .crm-grid { grid-template-columns: 1fr; }
+    .res-main { font-size: 22px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://milx.app/en" class="nav-logo">MilX</a>
+  <span class="nav-badge">5,000+ channels · Real data</span>
+  <a href="https://milx.app/en" class="nav-cta">Download App</a>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="trust-line">
+      <div class="trust-dot"></div>
+      MilX + AIR Media-Tech network &nbsp;·&nbsp; 5,000+ channels &nbsp;·&nbsp; Long-form 8+ min only &nbsp;·&nbsp; Last updated: May 20, 2025
+    </div>
+    <h1>YouTube Money<br><em>Calculator</em></h1>
+    <p class="hero-sub">Estimate YouTube revenue using real CPM data from 5,000+ monetized channels in the MilX network.</p>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="calc-section">
+    <div class="calc-card">
+      <div class="warn-badge">&#9888;&nbsp; Long-form videos over 8 minutes only</div>
+
+      <div class="inputs-grid">
+        <div class="field input-full">
+          <label>Monthly Views</label>
+          <div class="views-row">
+            <input type="range" id="slider" min="10000" max="100000000" step="10000" value="1000000">
+            <span class="views-display" id="views-display">1,000,000</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Audience Country</label>
+          <select id="country-sel">
+            <option value="14.67">🇺🇸 United States — $14.67</option>
+            <option value="13.30">🇦🇺 Australia — $13.30</option>
+            <option value="12.98">🇨🇭 Switzerland — $12.98</option>
+            <option value="11.21">🇳🇴 Norway — $11.21</option>
+            <option value="10.21">🇳🇿 New Zealand — $10.21</option>
+            <option value="9.93">🇨🇦 Canada — $9.93</option>
+            <option value="9.79">🇩🇪 Germany — $9.79</option>
+            <option value="8.91">🇬🇧 Great Britain — $8.91</option>
+            <option value="6.76">🇫🇷 France — $6.76</option>
+            <option value="5.73">🇰🇷 South Korea — $5.73</option>
+            <option value="5.68">🇯🇵 Japan — $5.68</option>
+            <option value="5.61">🇪🇸 Spain — $5.61</option>
+            <option value="5.31">🇵🇱 Poland — $5.31</option>
+            <option value="3.87">🇦🇪 United Arab Emirates — $3.87</option>
+            <option value="2.36">🇿🇦 South Africa — $2.36</option>
+            <option value="2.00">🇸🇦 Saudi Arabia — $2.00</option>
+            <option value="1.82">🇲🇽 Mexico — $1.82</option>
+            <option value="1.64">🇧🇷 Brazil — $1.64</option>
+            <option value="1.09">🇹🇷 Turkey — $1.09</option>
+            <option value="0.85">🇻🇳 Vietnam — $0.85</option>
+            <option value="0.84">🇮🇩 Indonesia — $0.84</option>
+            <option value="0.74">🇮🇳 India — $0.74</option>
+            <option value="0.69">🇪🇬 Egypt — $0.69</option>
+            <option value="0.53">🇧🇩 Bangladesh — $0.53</option>
+            <option value="0.53">🇵🇰 Pakistan — $0.53</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Content Niche</label>
+          <select id="niche-sel">
+            <option value="1.00">Education &amp; Science — 1.00×</option>
+            <option value="0.96">Business — 0.96×</option>
+            <option value="0.92">Hobby — 0.92×</option>
+            <option value="0.85">Gadgets &amp; Tech — 0.85×</option>
+            <option value="0.76">Lifestyle — 0.76×</option>
+            <option value="0.73">Health &amp; Sport — 0.73×</option>
+            <option value="0.63">Gaming — 0.63×</option>
+            <option value="0.61">Entertainment — 0.61×</option>
+            <option value="0.50">Crafting &amp; Handmade — 0.50×</option>
+            <option value="0.40">Food &amp; Cooking — 0.40×</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="res-card primary">
+          <div class="res-label">Monthly Revenue</div>
+          <div class="res-main" id="out-monthly">$8,068</div>
+          <div class="res-sub" id="out-range">Range: $6,454 – $10,892</div>
+        </div>
+        <div class="res-card">
+          <div class="res-label">Annual Projection</div>
+          <div class="res-main" id="out-annual">$96,816</div>
+          <div class="res-sub">based on avg × 12</div>
+        </div>
+        <div class="res-card">
+          <div class="res-label">Est. CPM Range</div>
+          <div class="res-main" id="out-cpm">$11.30–$19.11</div>
+          <div class="res-sub">per 1,000 views</div>
+        </div>
+      </div>
+
+      <div class="formula-bar" id="formula-bar">
+        <span class="g" id="f-cpm">$14.67</span> country CPM &times; <span class="g" id="f-mult">1.00</span> niche multiplier &times; 0.55 RPM factor = <span class="g" id="f-rpm">$8.069</span> RPM
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 1 -->
+  <div class="cta-block">
+    <div>
+      <h3>Earning on YouTube? Get your funds upfront with MilX</h3>
+      <p>MilX is a banking app designed for creators. It allows you to access revenue early, unlock up to 6 months of future earnings upfront, transfer funds instantly to your global crew for $0, or withdraw your cash via 10+ methods, including Crypto, Bank Card, and PayPal. Use MilX for what comes next.</p>
+    </div>
+    <a href="https://milx.app/en" class="cta-btn">Download MilX app</a>
+  </div>
+
+  <!-- COUNTRY TABLE -->
+  <section class="section">
+    <div class="section-eyebrow">Data</div>
+    <h2>YouTube CPM by Country — Top 25</h2>
+    <p>The country where your viewers watch from is the single most impactful variable in your revenue. The same video, the same 1 million views, generates $8,068 in the US and $407 in India — a 20× gap — purely because of where the ad auction runs. A Swiss viewer is worth 17× more per impression than a Vietnamese viewer. Below is real CPM data from the MilX + AIR Media-Tech network of 5,000+ monetized channels, collected over the past 12 months.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>CPM (USD)</th>
+            <th>Coeff vs US</th>
+            <th>Tier</th>
+            <th>Avg RPM</th>
+            <th>Revenue · 1M views</th>
+            <th>Country page</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>🇺🇸 United States</td><td class="bold-td">$14.67</td><td class="muted-td">1.000</td><td><span class="pill p-platinum">Platinum</span></td><td class="muted-td">$5.938</td><td class="green-td">$5,938</td><td class="link-td">/youtube-cpm/us</td></tr>
+          <tr><td>🇦🇺 Australia</td><td class="bold-td">$13.30</td><td class="muted-td">0.907</td><td><span class="pill p-platinum">Platinum</span></td><td class="muted-td">$5.384</td><td class="green-td">$5,384</td><td class="link-td">/youtube-cpm/australia</td></tr>
+          <tr><td>🇨🇭 Switzerland</td><td class="bold-td">$12.98</td><td class="muted-td">0.885</td><td><span class="pill p-platinum">Platinum</span></td><td class="muted-td">$5.254</td><td class="green-td">$5,254</td><td class="link-td">/youtube-cpm/switzerland</td></tr>
+          <tr><td>🇳🇴 Norway</td><td class="bold-td">$11.21</td><td class="muted-td">0.764</td><td><span class="pill p-platinum">Platinum</span></td><td class="muted-td">$4.538</td><td class="green-td">$4,538</td><td class="link-td">/youtube-cpm/norway</td></tr>
+          <tr><td>🇳🇿 New Zealand</td><td class="bold-td">$10.21</td><td class="muted-td">0.696</td><td><span class="pill p-platinum">Platinum</span></td><td class="muted-td">$4.133</td><td class="green-td">$4,133</td><td class="link-td">/youtube-cpm/new-zealand</td></tr>
+          <tr><td>🇨🇦 Canada</td><td class="bold-td">$9.93</td><td class="muted-td">0.677</td><td><span class="pill p-gold">Gold</span></td><td class="muted-td">$4.020</td><td class="green-td">$4,020</td><td class="link-td">/youtube-cpm/canada</td></tr>
+          <tr><td>🇩🇪 Germany</td><td class="bold-td">$9.79</td><td class="muted-td">0.667</td><td><span class="pill p-gold">Gold</span></td><td class="muted-td">$3.963</td><td class="green-td">$3,963</td><td class="link-td">/youtube-cpm/germany</td></tr>
+          <tr><td>🇬🇧 Great Britain</td><td class="bold-td">$8.91</td><td class="muted-td">0.607</td><td><span class="pill p-gold">Gold</span></td><td class="muted-td">$3.607</td><td class="green-td">$3,607</td><td class="link-td">/youtube-cpm/uk</td></tr>
+          <tr><td>🇫🇷 France</td><td class="bold-td">$6.76</td><td class="muted-td">0.461</td><td><span class="pill p-gold">Gold</span></td><td class="muted-td">$2.736</td><td class="green-td">$2,736</td><td class="link-td">/youtube-cpm/france</td></tr>
+          <tr><td>🇰🇷 South Korea</td><td class="bold-td">$5.73</td><td class="muted-td">0.391</td><td><span class="pill p-silver">Silver</span></td><td class="muted-td">$2.320</td><td class="green-td">$2,320</td><td class="link-td">/youtube-cpm/south-korea</td></tr>
+          <tr><td>🇯🇵 Japan</td><td class="bold-td">$5.68</td><td class="muted-td">0.387</td><td><span class="pill p-silver">Silver</span></td><td class="muted-td">$2.299</td><td class="green-td">$2,299</td><td class="link-td">/youtube-cpm/japan</td></tr>
+          <tr><td>🇪🇸 Spain</td><td class="bold-td">$5.61</td><td class="muted-td">0.382</td><td><span class="pill p-silver">Silver</span></td><td class="muted-td">$2.271</td><td class="green-td">$2,271</td><td class="link-td">/youtube-cpm/spain</td></tr>
+          <tr><td>🇵🇱 Poland</td><td class="bold-td">$5.31</td><td class="muted-td">0.362</td><td><span class="pill p-silver">Silver</span></td><td class="muted-td">$2.149</td><td class="green-td">$2,149</td><td class="link-td">/youtube-cpm/poland</td></tr>
+          <tr><td>🇦🇪 United Arab Emirates</td><td class="bold-td">$3.87</td><td class="muted-td">0.264</td><td><span class="pill p-silver">Silver</span></td><td class="muted-td">$1.567</td><td class="green-td">$1,567</td><td class="link-td">/youtube-cpm/uae</td></tr>
+          <tr><td>🇿🇦 South Africa</td><td class="bold-td">$2.36</td><td class="muted-td">0.161</td><td><span class="pill p-bronze">Bronze</span></td><td class="muted-td">$0.955</td><td class="green-td">$955</td><td class="link-td">/youtube-cpm/south-africa</td></tr>
+          <tr><td>🇸🇦 Saudi Arabia</td><td class="bold-td">$2.00</td><td class="muted-td">0.136</td><td><span class="pill p-bronze">Bronze</span></td><td class="muted-td">$0.810</td><td class="green-td">$810</td><td class="link-td">/youtube-cpm/saudi-arabia</td></tr>
+          <tr><td>🇲🇽 Mexico</td><td class="bold-td">$1.82</td><td class="muted-td">0.124</td><td><span class="pill p-bronze">Bronze</span></td><td class="muted-td">$0.737</td><td class="green-td">$737</td><td class="link-td">/youtube-cpm/mexico</td></tr>
+          <tr><td>🇧🇷 Brazil</td><td class="bold-td">$1.64</td><td class="muted-td">0.112</td><td><span class="pill p-bronze">Bronze</span></td><td class="muted-td">$0.664</td><td class="green-td">$664</td><td class="link-td">/youtube-cpm/brazil</td></tr>
+          <tr><td>🇹🇷 Turkey</td><td class="bold-td">$1.09</td><td class="muted-td">0.074</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.441</td><td class="green-td">$441</td><td class="link-td">/youtube-cpm/turkey</td></tr>
+          <tr><td>🇻🇳 Vietnam</td><td class="bold-td">$0.85</td><td class="muted-td">0.058</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.344</td><td class="green-td">$344</td><td class="link-td">/youtube-cpm/vietnam</td></tr>
+          <tr><td>🇮🇩 Indonesia</td><td class="bold-td">$0.84</td><td class="muted-td">0.057</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.340</td><td class="green-td">$340</td><td class="link-td">/youtube-cpm/indonesia</td></tr>
+          <tr><td>🇮🇳 India</td><td class="bold-td">$0.74</td><td class="muted-td">0.050</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.300</td><td class="green-td">$300</td><td class="link-td">/youtube-cpm/india</td></tr>
+          <tr><td>🇪🇬 Egypt</td><td class="bold-td">$0.69</td><td class="muted-td">0.047</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.279</td><td class="green-td">$279</td><td class="link-td">/youtube-cpm/egypt</td></tr>
+          <tr><td>🇧🇩 Bangladesh</td><td class="bold-td">$0.53</td><td class="muted-td">0.036</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.215</td><td class="green-td">$215</td><td class="link-td">/youtube-cpm/bangladesh</td></tr>
+          <tr><td>🇵🇰 Pakistan</td><td class="bold-td">$0.53</td><td class="muted-td">0.036</td><td><span class="pill p-entry">Entry</span></td><td class="muted-td">$0.215</td><td class="green-td">$215</td><td class="link-td">/youtube-cpm/pakistan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="data-note">Avg RPM = CPM × 0.736 avg niche multiplier × 0.55 RPM factor. Source: MilX + AIR Media-Tech, 5,000+ channels, May 2025. Long-form 8+ min only.</p>
+  </section>
+
+  <!-- NICHE SECTION -->
+  <section class="section">
+    <div class="section-eyebrow">Niches</div>
+    <h2>YouTube CPM by Content Niche — 2024 Network Data</h2>
+    <p>Content category affects CPM independently from country. Business and Hobby have nearly doubled CPM since 2021, driven by B2B software advertisers and the explosion of specialized product categories. Food &amp; Cooking is the only niche with a declining trend after peaking in 2023. Revenue shown at 1M views/month, US baseline ($14.67).</p>
+
+    <div class="niche-grid" id="niche-bars"></div>
+    <p class="data-note">Multiplier = Network CPM 2024 ÷ $4.90 (Education &amp; Science base). Source: AIR Media-Tech vertical analysis, 2024.</p>
+  </section>
+
+  <!-- CPM vs RPM -->
+  <section class="section">
+    <div class="section-eyebrow">Concepts</div>
+    <h2>CPM vs RPM — What's the Difference?</h2>
+    <p><strong style="color:var(--text)">CPM</strong> is what advertisers pay per 1,000 ad impressions. <strong style="color:var(--text)">RPM</strong> is what you receive per 1,000 video views. RPM is always lower than CPM, because not every view shows an ad, and YouTube keeps 45% of ad revenue. For most channels, RPM is approximately 45–65% of CPM.</p>
+
+    <div class="crm-grid">
+      <div class="crm-card">
+        <h4>CPM — Cost Per Mille</h4>
+        <p>What <strong>advertisers pay</strong> per 1,000 ad impressions. This is the auction price. US average: $3–$25 depending on niche and season.</p>
+      </div>
+      <div class="crm-card">
+        <h4>RPM — Revenue Per Mille</h4>
+        <p>What <strong>you receive</strong> per 1,000 video views. Always lower than CPM — YouTube keeps 45%, plus not every view shows an ad.</p>
+      </div>
+      <div class="crm-card">
+        <h4>The gap</h4>
+        <p>If your Studio shows $14.67 CPM, your RPM will be <strong>$4.50–$9.50</strong> — not $14.67. This calculator uses 0.55 as the RPM retention factor (network median).</p>
+      </div>
+      <div class="crm-card">
+        <h4>Which to track</h4>
+        <p><strong>RPM</strong> for earnings planning — it's actual income. <strong>CPM</strong> for audience value — reveals whether niche or geography limits your ceiling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-eyebrow">FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What is a YouTube earnings calculator, and how does it work? <span class="faq-icon">+</span></div>
+        <div class="faq-a">A YouTube earnings calculator estimates how much ad revenue a channel generates from video views. It takes the inputs that actually determine YouTube income — views, audience country, and content niche — and applies the real revenue formula. The formula this calculator uses: <strong>Revenue = (Views ÷ 1,000) × CPM_country × Niche_multiplier × 0.55</strong>. CPM (Cost Per Mille) is what advertisers pay per 1,000 ad impressions. The 0.55 RPM retention factor accounts for YouTube's 45% revenue share and the fact that not every view shows an ad — views from ad-blocked browsers, embedded players, or unsupported regions generate no revenue. Country CPM and niche multiplier values come from real payout data across the MilX + AIR Media-Tech network of 5,000+ monetized channels.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Why is my CPM different from what this calculator shows? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Three structural reasons, in order of likelihood. <strong>1. Mixed geography</strong> — the most common cause. If you select United States but 40% of your views come from India, Brazil, and the Philippines, your blended CPM will be dramatically lower than the US baseline. YouTube pays CPM based on where each individual view originates — not where you live. Check your YouTube Studio audience country breakdown and run the calculator for your top 3 countries weighted by view share. <strong>2. Seasonality</strong> — Q1 (January–March) CPMs run approximately 25% below annual average. Q4 (October–December) runs approximately 40% above. This calculator uses annual averages. <strong>3. Video length below 8 minutes</strong> — this calculator is built for long-form 8+ minute content with mid-roll ads. Videos under 8 minutes have one pre-roll slot and significantly lower effective CPM.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How much do YouTube Shorts pay compared to long-form? <span class="faq-icon">+</span></div>
+        <div class="faq-a">YouTube Shorts use a fundamentally different monetization model. <strong>Long-form videos (8+ min)</strong> participate in individual CPM auctions: each view triggers an auction where advertisers bid in real time. A Finance video in Germany gets Finance advertisers bidding at German rates. <strong>YouTube Shorts</strong> work from a shared monthly pool. YouTube pools all Shorts ad revenue globally and distributes it proportionally based on your share of total monetized Shorts views that month. Your niche doesn't trigger separate auctions. The practical gap from real network data: in the US, long-form Education earns approximately $8.07 RPM. Shorts in the US earn approximately $0.33 RPM — a 25× difference. In India, the gap reaches 50×. Shorts are a growth engine, not an income engine for most creators. This calculator covers long-form only.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Why do two YouTube channels with the same subscriber count earn completely different amounts? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Because subscriber count is a distribution metric — it tells you how many people might see your next video, not how much it pays when they do. Revenue is determined by five variables that subscribers don't capture at all. <strong>Video length</strong> — videos under 8 minutes have only one ad slot. Videos over 8 minutes unlock mid-roll ads, which can run every 2–3 minutes. A 16-minute video can carry 4–5 ad slots per view. <strong>Library depth</strong> — a 2,000-video archive generates passive daily monetization. <strong>Audience geography</strong> — the same view from Switzerland ($12.98 CPM) generates 17× more revenue than from India ($0.74 CPM). <strong>Active monetization layers</strong> — Memberships, Superchats, and channel revenue can represent 50–80% of total income for some channels. <strong>Content eligibility</strong> — videos with restricted advertising receive fewer advertiser bids. In our network data: two channels at 450K subscribers — a fitness channel averaging 2-minute videos and a documentary channel averaging 16 minutes — showed $1K vs $10K monthly revenue. Same audience size, 10× income.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 2 -->
+  <div class="cta-block">
+    <div>
+      <h3>Earning on YouTube? Get your funds upfront with MilX</h3>
+      <p>MilX is a banking app designed for creators. It allows you to access revenue early, unlock up to 6 months of future earnings upfront, transfer funds instantly to your global crew for $0, or withdraw your cash via 10+ methods, including Crypto, Bank Card, and PayPal. Use MilX for what comes next.</p>
+    </div>
+    <a href="https://milx.app/en" class="cta-btn">Download MilX app</a>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>
+    &copy; 2025 MilX. YouTube Money Calculator.<br>
+    Data: MilX + AIR Media-Tech network, 5,000+ monetized channels, May 2025. Long-form 8+ min only.<br>
+    <a href="https://milx.app/en">milx.app</a>
+  </p>
+  <p style="text-align:right; max-width:280px;">
+    Results are estimates based on network median data. Actual earnings vary by video length, watch time, audience mix, and ad fill rate.
+  </p>
+</footer>
+
+<script>
+  // ── CALCULATOR ──
+  function fmt(n) {
+    if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+    if (n >= 10)   return '$' + Math.round(n).toLocaleString('en-US');
+    return '$' + n.toFixed(2);
+  }
+
+  function calc() {
+    const views  = parseInt(document.getElementById('slider').value);
+    const cpm    = parseFloat(document.getElementById('country-sel').value);
+    const mult   = parseFloat(document.getElementById('niche-sel').value);
+    const rpm    = cpm * mult * 0.55;
+    const monthly = (views / 1000) * rpm;
+    const annual  = monthly * 12;
+    const cpmLo   = (cpm * mult * 0.77).toFixed(2);
+    const cpmHi   = (cpm * mult * 1.30).toFixed(2);
+
+    document.getElementById('out-monthly').textContent = fmt(monthly);
+    document.getElementById('out-range').textContent   = 'Range: ' + fmt(monthly * 0.80) + ' – ' + fmt(monthly * 1.35);
+    document.getElementById('out-annual').textContent  = fmt(annual);
+    document.getElementById('out-cpm').textContent     = '$' + cpmLo + '–$' + cpmHi;
+    document.getElementById('f-cpm').textContent       = '$' + cpm.toFixed(2);
+    document.getElementById('f-mult').textContent      = mult.toFixed(2);
+    document.getElementById('f-rpm').textContent       = '$' + rpm.toFixed(3);
+    document.getElementById('views-display').textContent = views.toLocaleString('en-US');
+  }
+
+  document.getElementById('slider').addEventListener('input', calc);
+  document.getElementById('country-sel').addEventListener('change', calc);
+  document.getElementById('niche-sel').addEventListener('change', calc);
+
+  // ── NICHE BARS ──
+  const NICHES = [
+    { name: 'Education & Science', mult: 1.00, trend: '↑↑', tc: 'trend-up2' },
+    { name: 'Business',            mult: 0.96, trend: '↑↑', tc: 'trend-up2' },
+    { name: 'Hobby',               mult: 0.92, trend: '↑↑', tc: 'trend-up2' },
+    { name: 'Gadgets & Tech',      mult: 0.85, trend: '→',  tc: 'trend-flat' },
+    { name: 'Lifestyle',           mult: 0.76, trend: '↔',  tc: 'trend-flat' },
+    { name: 'Health & Sport',      mult: 0.73, trend: '↑',  tc: 'trend-up1' },
+    { name: 'Gaming',              mult: 0.63, trend: '↑',  tc: 'trend-up1' },
+    { name: 'Entertainment',       mult: 0.61, trend: '↑',  tc: 'trend-up1' },
+    { name: 'Crafting & Handmade', mult: 0.50, trend: '↑',  tc: 'trend-up1' },
+    { name: 'Food & Cooking',      mult: 0.40, trend: '↓',  tc: 'trend-down' },
+  ];
+  const maxRev = Math.round(14.67 * 1.00 * 0.55 * 1000);
+  const nb = document.getElementById('niche-bars');
+  NICHES.forEach(n => {
+    const rev = Math.round(14.67 * n.mult * 0.55 * 1000);
+    const pct = Math.round((rev / maxRev) * 100);
+    nb.innerHTML += `<div class="niche-row">
+      <span class="niche-name">${n.name}</span>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <span class="niche-val">$${rev.toLocaleString('en-US')}</span>
+      <span class="niche-trend ${n.tc}">${n.trend}</span>
+    </div>`;
+  });
+
+  // ── FAQ ──
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+  }
+
+  // init
+  calc();
+</script>
+</body>
+</html>
