@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube CPM in India 2025 — Long-form Rates by Niche | MilX</title>
+<meta name="description" content="YouTube CPM in India for long-form videos (8+ min): $0.74 avg CPM, real rates by niche. Earnings calculator by views. MilX + AIR Media-Tech data, updated quarterly.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #08080e;
+    --surface:   #111118;
+    --surface2:  #18181f;
+    --surface3:  #1e1e27;
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(255,255,255,0.12);
+    --green:     #00c896;
+    --green-dim: rgba(0,200,150,0.10);
+    --green-mid: rgba(0,200,150,0.20);
+    --text:      #f0f0f6;
+    --muted:     #787892;
+    --muted2:    #484860;
+    --accent:    #3b82f6;
+    --gold:      #f5b800;
+    --r:         10px;
+    --r-lg:      16px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,8,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: var(--green); text-decoration: none; }
+  .nav-back { font-size: 13px; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color .15s; }
+  .nav-back:hover { color: var(--text); }
+  .nav-cta { background: var(--green); color: #000; font-size: 13px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none; transition: opacity .15s; }
+  .nav-cta:hover { opacity: .85; }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    padding: 16px 0 0;
+    font-size: 12px; color: var(--muted2);
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; transition: color .15s; }
+  .breadcrumb a:hover { color: var(--green); }
+  .breadcrumb span { color: var(--muted2); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+  /* HERO */
+  .hero { padding: 36px 0 32px; border-bottom: 1px solid var(--border); }
+  .trust-line {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .trust-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .hero-flag { font-size: 48px; line-height: 1; margin-bottom: 10px; display: block; }
+  h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 12px; }
+  h1 em { color: var(--green); font-style: normal; }
+  .hero-lead { font-size: 15px; color: var(--muted); max-width: 620px; line-height: 1.65; }
+  .hero-lead strong { color: var(--text); }
+
+  /* OVERVIEW STATS */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 14px 16px;
+  }
+  .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 6px; }
+  .stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
+  .stat-val.green { color: var(--green); }
+  .stat-note { font-size: 10px; color: var(--muted2); margin-top: 4px; }
+
+  /* MINI CALC */
+  .calc-section { padding: 32px 0; border-bottom: 1px solid var(--border); }
+  .calc-card { background: var(--surface); border: 1px solid var(--border2); border-radius: var(--r-lg); padding: 24px; }
+  .calc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .calc-header h3 { font-size: 14px; font-weight: 600; color: var(--text); }
+  .locked-badge { font-size: 11px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; }
+  .calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .field label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 7px; }
+  .field select { width: 100%; background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--r); color: var(--text); font-family: inherit; font-size: 14px; padding: 10px 36px 10px 14px; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23787892' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; transition: border-color .15s; cursor: pointer; }
+  .field select:focus { border-color: var(--green); }
+  .field select option { background: #18181f; }
+  .views-field .views-row { display: flex; align-items: center; gap: 12px; }
+  input[type="range"] { flex: 1; height: 4px; cursor: pointer; accent-color: var(--green); border: none; outline: none; }
+  .views-display { font-size: 14px; font-weight: 600; color: var(--text); min-width: 100px; text-align: right; }
+  .country-locked { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 14px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .country-locked .flag { font-size: 18px; }
+
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .res-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+  .res-card.primary { border-color: var(--green); background: var(--green-dim); }
+  .res-label { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 5px; }
+  .res-main { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: var(--text); }
+  .res-card.primary .res-main { color: var(--green); }
+  .res-sub { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .formula-bar { background: var(--surface2); border-left: 3px solid var(--green); border-radius: 0 var(--r) var(--r) 0; padding: 9px 14px; font-size: 11px; color: var(--muted); font-family: 'Courier New', monospace; }
+  .formula-bar .g { color: var(--green); font-weight: 600; }
+
+  /* CTA */
+  .cta-block { background: linear-gradient(135deg, #0b1f12 0%, #0a1628 100%); border: 1px solid rgba(0,200,150,0.25); border-radius: var(--r-lg); padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 32px 0; }
+  .cta-block h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .cta-block p { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 500px; }
+  .cta-btn { flex-shrink: 0; background: var(--green); color: #000; font-family: inherit; font-size: 13px; font-weight: 700; padding: 11px 22px; border-radius: 8px; border: none; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; transition: opacity .15s; }
+  .cta-btn:hover { opacity: .85; }
+
+  /* SECTIONS */
+  .section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+  .section:last-of-type { border-bottom: none; }
+  .section-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--green); margin-bottom: 8px; }
+  .section h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
+  .section > p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; max-width: 700px; }
+  .section > p strong { color: var(--text); }
+  .data-note { font-size: 11px; color: var(--muted2); margin-top: 10px; font-style: italic; }
+
+  .insight-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 0 var(--r) var(--r) 0; padding: 14px 16px; margin: 14px 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .insight-box strong { color: var(--text); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 500; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background .12s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+  tbody td { padding: 10px 12px; color: var(--text); vertical-align: middle; }
+  td.muted-td { color: var(--muted); font-size: 12px; }
+  td.green-td { color: var(--green); font-weight: 500; }
+  td.bold-td { font-weight: 600; }
+  td.right-td { text-align: right; }
+
+  /* SEASON TABLE */
+  .season-q1 { color: #e07070; }
+  .season-q4 { color: var(--green); }
+
+  /* VIEWS TABLE */
+  .views-niche-head { font-size: 11px; color: var(--muted2); font-weight: 400; display: block; margin-top: 2px; }
+
+  /* SUBSCRIBER TABLE */
+  .sub-range { font-size: 12px; color: var(--muted); }
+  .sub-rev { color: var(--green); font-weight: 500; }
+
+  /* FAQ */
+  .faq-list { margin-top: 4px; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 18px 0; cursor: pointer; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.4; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .faq-icon { flex-shrink: 0; width: 20px; height: 20px; border: 1px solid var(--border2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); margin-top: 2px; transition: transform .2s, background .2s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--green-dim); color: var(--green); }
+  .faq-a { font-size: 14px; color: var(--muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding-top .2s; }
+  .faq-item.open .faq-a { max-height: 800px; padding-top: 12px; }
+  .faq-a strong { color: var(--text); font-weight: 600; }
+  .faq-a a { color: var(--accent); text-decoration: none; }
+  .faq-a a:hover { text-decoration: underline; }
+
+  /* COUNTRY NAV */
+  .country-nav { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px 24px; margin: 32px 0; }
+  .country-nav h3 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
+  .country-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 12px; color: var(--muted); text-decoration: none; transition: border-color .15s, color .15s; }
+  .chip:hover { border-color: var(--green); color: var(--green); }
+  .chip.active { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+  .chip.view-all { color: var(--accent); border-color: rgba(59,130,246,0.3); }
+  .chip.view-all:hover { border-color: var(--accent); }
+
+  .prev-next { display: flex; justify-content: space-between; padding: 16px 0 0; border-top: 1px solid var(--border); margin-top: 14px; }
+  .prev-next a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .15s; display: flex; align-items: center; gap: 6px; }
+  .prev-next a:hover { color: var(--green); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 28px 32px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  footer p { font-size: 12px; color: var(--muted2); line-height: 1.5; }
+  footer a { color: var(--green); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 16px; }
+    .container { padding: 0 16px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .calc-inputs { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .cta-block { flex-direction: column; align-items: flex-start; padding: 18px; }
+    h1 { font-size: 26px; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/youtube-money-calculator" class="nav-back">← YouTube Money Calculator</a>
+  <a href="https://milx.app/en" class="nav-logo">MilX</a>
+  <a href="https://milx.app/en" class="nav-cta">Download App</a>
+</nav>
+
+<div class="container">
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="https://milx.app/en">MilX</a>
+    <span>›</span>
+    <a href="/youtube-money-calculator">YouTube Money Calculator</a>
+    <span>›</span>
+    <a href="/youtube-money-calculator#countries">CPM by Country</a>
+    <span>›</span>
+    <span style="color: var(--text)">India</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="trust-line">
+      <div class="trust-dot"></div>
+      MilX + AIR Media-Tech · 5,000+ monetized channels · Long-form 8+ min only · Last updated: May 2026
+    </div>
+    <span class="hero-flag">🇮🇳</span>
+    <h1>YouTube CPM in India.<br><em>How Much Do YouTubers Earn?</em> (2026)</h1>
+    <p class="hero-lead">
+      YouTube CPM in India averages <strong>$0.74</strong> for long-form content (8+ minutes), placing it in the Entry tier — 95% below the US average of $14.67. The gap is driven by lower advertiser spend per click in the Indian market and fewer international advertisers bidding on Indian-language inventory at premium rates. English-language content from Indian creators partially escapes this ceiling by entering higher-value international ad auction pools.
+    </p>
+  </section>
+
+  <!-- OVERVIEW STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Avg CPM (long-form 8+ min)</div>
+      <div class="stat-val green">$0.74</div>
+      <div class="stat-note">MilX + AIR network, 12 months</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg RPM</div>
+      <div class="stat-val">$0.407</div>
+      <div class="stat-note">$0.74 × 1.00 × 0.55</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Coeff vs United States</div>
+      <div class="stat-val">0.050</div>
+      <div class="stat-note">$0.74 ÷ $14.67</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Global CPM rank</div>
+      <div class="stat-val">~#92</div>
+      <div class="stat-note">of 100 in MilX dataset</div>
+    </div>
+  </div>
+
+  <!-- MINI CALC -->
+  <section class="calc-section">
+    <div class="calc-card">
+      <div class="calc-header">
+        <h3>Calculate your earnings in India</h3>
+        <span class="locked-badge">🇮🇳 India — locked</span>
+      </div>
+      <div class="calc-inputs">
+        <div class="field views-field" style="grid-column: 1 / -1;">
+          <label>Monthly Views</label>
+          <div class="views-row">
+            <input type="range" id="slider" min="10000" max="100000000" step="10000" value="1000000">
+            <span class="views-display" id="views-display">1,000,000</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Country</label>
+          <div class="country-locked"><span class="flag">🇮🇳</span> India — $0.74 CPM</div>
+        </div>
+        <div class="field">
+          <label>Content Niche</label>
+          <select id="niche-sel">
+            <option value="1.00">Education &amp; Science — 1.00×</option>
+            <option value="0.96">Business — 0.96×</option>
+            <option value="0.92">Hobby — 0.92×</option>
+            <option value="0.85">Gadgets &amp; Tech — 0.85×</option>
+            <option value="0.76">Lifestyle — 0.76×</option>
+            <option value="0.73">Health &amp; Sport — 0.73×</option>
+            <option value="0.63">Gaming — 0.63×</option>
+            <option value="0.61">Entertainment — 0.61×</option>
+            <option value="0.50">Crafting &amp; Handmade — 0.50×</option>
+            <option value="0.40">Food &amp; Cooking — 0.40×</option>
+          </select>
+        </div>
+      </div>
+      <div class="results-grid">
+        <div class="res-card primary">
+          <div class="res-label">Monthly Revenue</div>
+          <div class="res-main" id="out-monthly">$407</div>
+          <div class="res-sub" id="out-range">Range: $326 – $550</div>
+        </div>
+        <div class="res-card">
+          <div class="res-label">Annual Projection</div>
+          <div class="res-main" id="out-annual">$4,884</div>
+          <div class="res-sub">based on avg × 12</div>
+        </div>
+        <div class="res-card">
+          <div class="res-label">Your RPM</div>
+          <div class="res-main" id="out-rpm">$0.407</div>
+          <div class="res-sub">per 1,000 views</div>
+        </div>
+      </div>
+      <div class="formula-bar" id="formula-bar">
+        <span class="g">$0.74</span> India CPM × <span class="g" id="f-mult">1.00</span> niche multiplier × 0.55 RPM factor = <span class="g" id="f-rpm">$0.407</span> RPM
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 1 -->
+  <div class="cta-block">
+    <div>
+      <h3>Earning on YouTube? Get your funds upfront with MilX</h3>
+      <p>MilX is a banking app designed for creators. It allows you to access revenue early, unlock up to 6 months of future earnings upfront, transfer funds instantly to your global crew for $0, or withdraw your cash via 10+ methods, including Crypto, Bank Card, and PayPal. Use MilX for what comes next.</p>
+    </div>
+    <a href="https://milx.app/en" class="cta-btn">Download MilX app</a>
+  </div>
+
+  <!-- CPM OVERVIEW -->
+  <section class="section">
+    <div class="section-eyebrow">Overview</div>
+    <h2>YouTube CPM &amp; RPM in India — 2026</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Avg CPM (long-form 8+ min)</td><td class="bold-td" style="color:var(--green)">$0.74</td><td class="muted-td">MilX + AIR network, 12 months</td></tr>
+          <tr><td>Avg RPM</td><td class="bold-td">$0.407</td><td class="muted-td">$0.74 × 1.00 × 0.55</td></tr>
+          <tr><td>Global CPM rank</td><td class="bold-td">~#92 of 100</td><td class="muted-td">From MilX + AIR 100-country dataset</td></tr>
+          <tr><td>Coefficient vs United States</td><td class="bold-td">0.050</td><td class="muted-td">$0.74 ÷ $14.67</td></tr>
+          <tr><td>Revenue · 1M views · Education</td><td class="bold-td" style="color:var(--green)">$407/month</td><td class="muted-td">Best niche, mult 1.00×</td></tr>
+          <tr><td>Revenue · 1M views · avg niche</td><td class="bold-td">$300/month</td><td class="muted-td">Avg mult 0.736×</td></tr>
+          <tr><td>Revenue · 1M views · Food &amp; Cooking</td><td class="bold-td" style="color:var(--muted)">$163/month</td><td class="muted-td">Lowest niche, mult 0.40×</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box" style="margin-top:18px;">
+      <strong>Why YouTube CPM in India is $0.74.</strong> India has one of YouTube's largest audiences by view count but one of the lowest CPMs globally. Advertisers' spend per click is lower because the average consumer's purchasing power is lower. A financial services advertiser pays $15–20 CPM to reach a US viewer likely to open a credit card, and $0.50–$0.80 CPM for the same product targeting an Indian viewer, because the conversion economics are different. Additionally, most high-CPM international advertisers don't run Indian-targeted campaigns at premium rates. The practical consequence: Indian creators can partially escape this ceiling by building international audience reach through English-language content, dubbed tracks in German ($9.79 CPM) or French ($6.76 CPM), or metadata localization that pushes videos into recommendation pools in higher-value markets.
+    </div>
+    <p class="data-note">Source: MilX + AIR Media-Tech network data, 5,000+ channels, May 2025. Long-form 8+ min only.</p>
+  </section>
+
+  <!-- NICHE TABLE -->
+  <section class="section">
+    <div class="section-eyebrow">By Niche</div>
+    <h2>YouTube CPM by Niche in India</h2>
+    <p>Effective CPM = $0.74 (India CPM) × Niche Multiplier. Multiplier = Network CPM 2024 ÷ $4.90 (Education base). RPM = Effective CPM × 0.55.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Niche</th><th>Multiplier</th><th>Effective CPM</th><th>RPM</th><th>Revenue · 1M views</th><th>Revenue · 10M views</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Education &amp; Science</td><td class="bold-td">1.00×</td><td class="muted-td">$0.740</td><td class="muted-td">$0.4070</td><td class="green-td">$407</td><td class="muted-td">$4,070</td></tr>
+          <tr><td>Business</td><td class="bold-td">0.96×</td><td class="muted-td">$0.710</td><td class="muted-td">$0.3907</td><td class="green-td">$391</td><td class="muted-td">$3,907</td></tr>
+          <tr><td>Hobby</td><td class="bold-td">0.92×</td><td class="muted-td">$0.681</td><td class="muted-td">$0.3743</td><td class="green-td">$374</td><td class="muted-td">$3,743</td></tr>
+          <tr><td>Gadgets &amp; Tech</td><td class="bold-td">0.85×</td><td class="muted-td">$0.629</td><td class="muted-td">$0.3460</td><td class="green-td">$346</td><td class="muted-td">$3,460</td></tr>
+          <tr><td>Lifestyle</td><td class="bold-td">0.76×</td><td class="muted-td">$0.562</td><td class="muted-td">$0.3094</td><td class="green-td">$309</td><td class="muted-td">$3,094</td></tr>
+          <tr><td>Health &amp; Sport</td><td class="bold-td">0.73×</td><td class="muted-td">$0.540</td><td class="muted-td">$0.2970</td><td class="green-td">$297</td><td class="muted-td">$2,970</td></tr>
+          <tr><td>Gaming</td><td class="bold-td">0.63×</td><td class="muted-td">$0.466</td><td class="muted-td">$0.2566</td><td class="green-td">$257</td><td class="muted-td">$2,566</td></tr>
+          <tr><td>Entertainment</td><td class="bold-td">0.61×</td><td class="muted-td">$0.451</td><td class="muted-td">$0.2481</td><td class="green-td">$248</td><td class="muted-td">$2,481</td></tr>
+          <tr><td>Crafting &amp; Handmade</td><td class="bold-td">0.50×</td><td class="muted-td">$0.370</td><td class="muted-td">$0.2035</td><td class="green-td">$204</td><td class="muted-td">$2,035</td></tr>
+          <tr><td>Food &amp; Cooking</td><td class="bold-td">0.40×</td><td class="muted-td">$0.296</td><td class="muted-td">$0.1628</td><td class="green-td">$163</td><td class="muted-td">$1,628</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="data-note">Multiplier = AIR network CPM 2024 ÷ $4.90. Effective CPM = $0.74 × Mult. RPM = Eff. CPM × 0.55. Source: AIR Media-Tech vertical analysis, 2024.</p>
+  </section>
+
+  <!-- EARNINGS BY VIEWS -->
+  <section class="section">
+    <div class="section-eyebrow">By Views</div>
+    <h2>How Much Does a YouTuber Earn in India by Views?</h2>
+    <p>All figures for long-form 8+ min videos. Formula: Revenue = (Views ÷ 1,000) × $0.74 × niche multiplier × 0.55 RPM factor.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Monthly Views</th>
+            <th>Education &amp; Science<span class="views-niche-head">mult 1.00×</span></th>
+            <th>Gadgets &amp; Tech<span class="views-niche-head">mult 0.85×</span></th>
+            <th>Entertainment<span class="views-niche-head">mult 0.61×</span></th>
+            <th>Gaming<span class="views-niche-head">mult 0.63×</span></th>
+            <th>Food &amp; Cooking<span class="views-niche-head">mult 0.40×</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="bold-td">1,000</td><td>$0.41</td><td>$0.35</td><td>$0.25</td><td>$0.26</td><td>$0.16</td></tr>
+          <tr><td class="bold-td">10,000</td><td>$4.07</td><td>$3.46</td><td>$2.48</td><td>$2.57</td><td>$1.63</td></tr>
+          <tr><td class="bold-td">50,000</td><td>$20.35</td><td>$17.30</td><td>$12.41</td><td>$12.83</td><td>$8.14</td></tr>
+          <tr><td class="bold-td">100,000</td><td>$40.70</td><td>$34.60</td><td>$24.81</td><td>$25.66</td><td>$16.28</td></tr>
+          <tr><td class="bold-td">500,000</td><td>$203.50</td><td>$173.00</td><td>$124.07</td><td>$128.30</td><td>$81.40</td></tr>
+          <tr><td class="bold-td">1,000,000</td><td class="green-td">$407.00</td><td class="green-td">$346.00</td><td class="green-td">$248.14</td><td class="green-td">$256.60</td><td class="green-td">$162.80</td></tr>
+          <tr><td class="bold-td">5,000,000</td><td>$2,035</td><td>$1,730</td><td>$1,241</td><td>$1,283</td><td>$814</td></tr>
+          <tr><td class="bold-td">10,000,000</td><td>$4,070</td><td>$3,460</td><td>$2,481</td><td>$2,566</td><td>$1,628</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="data-note">All figures in USD. Source: MilX + AIR Media-Tech network, CPM $0.74 (India), RPM factor 0.55. Long-form 8+ min only.</p>
+
+    <div class="insight-box">
+      <strong>What these numbers look like in practice.</strong> A Gadgets &amp; Tech creator in India doing 1M views/month earns approximately $346 — roughly ₹28,700. That same creator, if 20% of their audience came from Germany through localized metadata or a dubbed audio track, would see their blended monthly revenue jump to approximately $470–$520. The content is the same. The auction pool is different. The other lever that matters here: video length. Every video in your library that crosses 8 minutes unlocks mid-roll ads. At 1M monthly views split across 50 videos, making those videos 9 minutes instead of 7 effectively doubles the ad inventory — from one pre-roll per view to 2–3 slots.
+    </div>
+  </section>
+
+  <!-- EARNINGS BY SUBSCRIBERS -->
+  <section class="section">
+    <div class="section-eyebrow">By Subscribers</div>
+    <h2>How Much Does a YouTuber Earn in India by Subscribers?</h2>
+    <p><strong>Subscriber count tells you almost nothing about earnings.</strong> YouTube does not pay based on subscribers. It pays based on ad impressions generated by video views, and subscriber count is a very poor predictor of how many views a video gets, let alone how much those views earn.</p>
+
+    <p>Here's why the subscriber-to-earnings calculation breaks down entirely:</p>
+    <p><strong>Reach rate varies from 1% to 30%+.</strong> A channel with 1 million subscribers might get 30,000 views per video or 400,000 views per video, depending on YouTube's recommendation algorithm, upload frequency, niche, thumbnail and title quality, and how recently the channel was active. Two channels with identical subscriber counts can have a 10× difference in monthly views — and therefore a 10× difference in revenue.</p>
+    <p><strong>Subscriber count doesn't capture watch time, video length, or library depth.</strong> A channel with 500K subscribers and 2,000 videos averaging 15 minutes earns more per subscriber than a channel with 1M subscribers and 40 videos averaging 4 minutes. The first has mid-roll ads on every video and a deep archive generating daily passive views. The second has only pre-roll inventory and no compounding library effect.</p>
+    <p><strong>Geography isn't encoded in subscriber count.</strong> A channel with 200K subscribers, 80% of whom are in India ($0.74 CPM), earns less than a channel with 100K subscribers, the majority from Germany ($9.79 CPM). Subscriber count says nothing about where those subscribers are located.</p>
+    <p>Here's what a rough range looks like for Indian channels, based on network data, using typical view-to-subscriber ratios observed across the AIR + MilX network:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Subscribers</th><th>Typical Monthly Views</th><th>Est. Monthly Revenue · India (avg niche)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="bold-td">10,000</td><td class="sub-range">15,000 – 80,000</td><td class="sub-rev">$4.50 – $24</td></tr>
+          <tr><td class="bold-td">50,000</td><td class="sub-range">50,000 – 250,000</td><td class="sub-rev">$15 – $75</td></tr>
+          <tr><td class="bold-td">100,000</td><td class="sub-range">80,000 – 500,000</td><td class="sub-rev">$24 – $150</td></tr>
+          <tr><td class="bold-td">500,000</td><td class="sub-range">200,000 – 1,500,000</td><td class="sub-rev">$60 – $450</td></tr>
+          <tr><td class="bold-td">1,000,000</td><td class="sub-range">400,000 – 3,000,000</td><td class="sub-rev">$120 – $900</td></tr>
+          <tr><td class="bold-td">5,000,000</td><td class="sub-range">1,000,000 – 10,000,000</td><td class="sub-rev">$300 – $3,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box" style="margin-top:14px;">
+      <strong>Bottom line:</strong> Ranges are wide by design — they reflect the real variance observed across the network. The only accurate figure is your actual monthly views, visible in YouTube Studio → Analytics → Overview. Use the views-based table above for a meaningful estimate. If you want to know how much a YouTuber earns, the question to ask is not "how many subscribers do they have?" — it's "how many views do they get per month, in which countries, on videos of what length, in which niche?" Subscribers are an audience size proxy. Revenue is a function of view architecture.
+    </div>
+  </section>
+
+  <!-- SEASONAL TABLE -->
+  <section class="section">
+    <div class="section-eyebrow">By Season</div>
+    <h2>YouTube Revenue by Month in India</h2>
+    <p>Q4 in India is additionally boosted by Diwali (October–November) — local advertiser spend spikes significantly during the festive season, creating a market-specific premium on top of the global Q4 lift.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Quarter</th><th>Months</th><th>Multiplier</th><th>Expected Revenue · Education · 1M views</th><th>What drives it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="bold-td">Q1</td><td class="muted-td">Jan–Mar</td><td class="season-q1 bold-td">0.75×</td><td class="muted-td">~$305/month</td><td class="muted-td">Post-holiday lull. Lowest CPMs globally.</td></tr>
+          <tr><td class="bold-td">Q2</td><td class="muted-td">Apr–Jun</td><td class="bold-td" style="color:var(--muted)">0.95×</td><td class="muted-td">~$387/month</td><td class="muted-td">Steady recovery. Pre-summer campaigns.</td></tr>
+          <tr><td class="bold-td">Q3</td><td class="muted-td">Jul–Sep</td><td class="bold-td" style="color:var(--muted)">0.90×</td><td class="muted-td">~$366/month</td><td class="muted-td">Moderate. Back-to-school provides a partial lift.</td></tr>
+          <tr><td class="bold-td">Q4</td><td class="muted-td">Oct–Dec</td><td class="season-q4 bold-td">1.40×</td><td style="color:var(--green); font-weight:500">~$570/month</td><td class="muted-td">Diwali (Oct–Nov) + global holiday = peak CPMs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="data-note">Annual average at 1M views/month, Education niche: $407/month = $4,884/year.</p>
+  </section>
+
+  <!-- CTA 2 -->
+  <div class="cta-block">
+    <div>
+      <h3>Earning on YouTube? Get your funds upfront with MilX</h3>
+      <p>MilX is a banking app designed for creators. It allows you to access revenue early, unlock up to 6 months of future earnings upfront, transfer funds instantly to your global crew for $0, or withdraw your cash via 10+ methods, including Crypto, Bank Card, and PayPal. Use MilX for what comes next.</p>
+    </div>
+    <a href="https://milx.app/en" class="cta-btn">Download MilX app</a>
+  </div>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-eyebrow">FAQ</div>
+    <h2>YouTube Earnings in India — FAQ</h2>
+
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Why is YouTube CPM so low in India? <span class="faq-icon">+</span></div>
+        <div class="faq-a">The short answer is that CPM reflects what advertisers pay for access to your viewers, and that price is set by what converting those viewers is worth to the advertiser. In India, digital advertising CPCs across all platforms are structurally lower than in Western markets — not because the audience is less engaged, but because the commercial outcomes of reaching that audience are worth less per impression to most advertisers. A US financial advertiser might pay $15 CPM to show one ad to a US viewer who might open a $500/month credit card. The same advertiser pays $0.50–$0.80 for an Indian viewer for the same slot, because the conversion economics are different.<br><br>There's a second layer: fill rate. CPM only counts impressions that were served. In markets where fewer international advertisers compete for inventory, some impression slots go unfilled — meaning the creator earns nothing for those views. India has a rapidly growing domestic advertiser market, but it hasn't yet closed the fill rate gap with Tier 1 markets.<br><br>The practical implication: Indian creators building English-language content, or adding German ($9.79 CPM), French ($6.76 CPM), or Canadian English dubbed tracks, are partially opting out of the Indian CPM ceiling. Based on network data, channels that added 2–3 dubbed language tracks saw blended RPM lift of 30–45% within two quarters, purely from geography shift.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What is the average YouTube RPM in India in 2025? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Based on MilX + AIR Media-Tech network data across 5,000+ channels: average RPM for Indian long-form content (8+ min) is approximately <strong>$0.407 per 1,000 views</strong> for Education &amp; Science — the highest-earning niche. This breaks down as: $0.74 country CPM × 1.00 niche multiplier × 0.55 RPM factor.<br><br>By niche, RPM ranges from $0.407 (Education &amp; Science) down to $0.163 (Food &amp; Cooking). If your YouTube Studio shows RPM significantly above $0.50 for predominantly Indian-audience content, it typically means you have a high proportion of Finance or Business content, significant international traffic mixed in — common for diaspora-appeal channels reaching Indian audiences in the US, UK, or Canada at their local CPM rates — or long videos with many mid-roll slots running at high completion rates.<br><br>Comparison context: the same Education content creator, if their audience were US-based, would earn $8.07 RPM — nearly 20× more.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What niche earns the most on YouTube in India? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Education &amp; Science earns the most: $0.407 RPM, $407/month at 1M views. Business is close: $0.391 RPM, $391/month. The gap between top (Education) and bottom (Food &amp; Cooking, $0.163 RPM) in India is 2.5× — meaningful, but structurally capped by the country CPM baseline.<br><br>The strategic insight: niche optimization is a weaker lever in India than geography optimization. Moving from Entertainment ($0.248 RPM) to Education ($0.407 RPM) is a 64% RPM improvement. But adding a German dubbed track shifts some views from $0.407 RPM (India Education) to $5.38 RPM (Germany avg) — a 13× difference for those specific views. The absolute ceiling on niche optimization in India is $0.407. The ceiling on geography optimization is effectively uncapped.<br><br>For creators still choosing a niche: Education and Business offer the best combination of sustainable audience interest and above-average Indian CPM. Avoid Food &amp; Cooking unless there's a compelling audience-fit reason — it's the only niche in the network trending downward.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How much does a YouTuber with 1 million views earn in India? <span class="faq-icon">+</span></div>
+        <div class="faq-a">A YouTuber with 1 million monthly views in India earns approximately <strong>$248–$407 per month</strong> for long-form content (8+ minutes), depending on niche. Education &amp; Science — the highest-earning category in the network — produces $407/month at 1M views. Entertainment and Gaming produce $248–$257/month. Food &amp; Cooking, the lowest, produces $163/month.<br><br>These figures use: $0.74 India CPM × niche multiplier × 0.55 RPM factor × 1,000 (per 1M views). They assume the entire audience is India-based and videos are over 8 minutes with mid-roll ads enabled.<br><br>In INR at approximately ₹83/USD: $248–$407 = <strong>₹20,584–₹33,781 per month</strong>. For a channel doing 1M views/month consistently year-round: annual earnings range from $2,976 (Entertainment) to $4,884 (Education) — or ₹247,000–₹405,000.<br><br>One context point: $407/month at 1M views is what the same content would earn in a single day of Germany traffic at equivalent scale. The view count is the same. The CPM gap ($0.74 vs $9.79) is the entire story.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTRY NAVIGATION -->
+  <div class="country-nav">
+    <h3>Explore CPM in Other Countries</h3>
+    <div class="country-chips">
+      <a href="/youtube-cpm/us" class="chip">🇺🇸 United States</a>
+      <a href="/youtube-cpm/australia" class="chip">🇦🇺 Australia</a>
+      <a href="/youtube-cpm/germany" class="chip">🇩🇪 Germany</a>
+      <a href="/youtube-cpm/uk" class="chip">🇬🇧 Great Britain</a>
+      <a href="/youtube-cpm/france" class="chip">🇫🇷 France</a>
+      <a href="/youtube-cpm/south-korea" class="chip">🇰🇷 South Korea</a>
+      <a href="/youtube-cpm/japan" class="chip">🇯🇵 Japan</a>
+      <a href="/youtube-cpm/brazil" class="chip">🇧🇷 Brazil</a>
+      <a href="/youtube-cpm/bangladesh" class="chip">🇧🇩 Bangladesh</a>
+      <a href="/youtube-cpm/indonesia" class="chip">🇮🇩 Indonesia</a>
+      <span class="chip active">🇮🇳 India</span>
+      <a href="/youtube-money-calculator" class="chip view-all">View all 25 countries →</a>
+    </div>
+    <div class="prev-next">
+      <a href="/youtube-cpm/egypt">← YouTube CPM in Egypt</a>
+      <a href="/youtube-cpm/bangladesh">YouTube CPM in Bangladesh →</a>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>
+    &copy; 2026 MilX. YouTube CPM in India.<br>
+    Data: MilX + AIR Media-Tech network, 5,000+ monetized channels, May 2025. Long-form 8+ min only.<br>
+    <a href="https://milx.app/en">milx.app</a> · <a href="/youtube-money-calculator">YouTube Money Calculator</a>
+  </p>
+  <p style="text-align:right; max-width:280px;">
+    Results are estimates based on network median data. Actual earnings vary by video length, watch time, audience mix, and ad fill rate.
+  </p>
+</footer>
+
+<script>
+  const INDIA_CPM = 0.74;
+
+  function fmt(n) {
+    if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+    if (n >= 10)   return '$' + Math.round(n).toLocaleString('en-US');
+    if (n >= 1)    return '$' + n.toFixed(2);
+    return '$' + n.toFixed(3);
+  }
+
+  function calc() {
+    const views = parseInt(document.getElementById('slider').value);
+    const mult  = parseFloat(document.getElementById('niche-sel').value);
+    const rpm   = INDIA_CPM * mult * 0.55;
+    const monthly = (views / 1000) * rpm;
+    const annual  = monthly * 12;
+
+    document.getElementById('out-monthly').textContent = fmt(monthly);
+    document.getElementById('out-range').textContent   = 'Range: ' + fmt(monthly * 0.80) + ' – ' + fmt(monthly * 1.35);
+    document.getElementById('out-annual').textContent  = fmt(annual);
+    document.getElementById('out-rpm').textContent     = '$' + rpm.toFixed(3);
+    document.getElementById('f-mult').textContent      = mult.toFixed(2);
+    document.getElementById('f-rpm').textContent       = '$' + rpm.toFixed(3);
+    document.getElementById('views-display').textContent = views.toLocaleString('en-US');
+  }
+
+  document.getElementById('slider').addEventListener('input', calc);
+  document.getElementById('niche-sel').addEventListener('change', calc);
+
+  function toggleFaq(el) { el.classList.toggle('open'); }
+
+  calc();
+</script>
+</body>
+</html>
